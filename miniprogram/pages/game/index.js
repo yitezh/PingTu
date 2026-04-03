@@ -67,7 +67,10 @@ Page({
     this._levelConfig = config;
 
     var imgPath = config.imagePath;
-    if (imgPath.charAt(0) !== '/') imgPath = '/' + imgPath;
+    // 本地路径加 / 前缀，云存储路径 cloud:// 不处理
+    if (imgPath.indexOf('cloud://') !== 0 && imgPath.charAt(0) !== '/') {
+      imgPath = '/' + imgPath;
+    }
 
     this.setData({
       timeDisplay: timerUtil.formatTime(config.timeLimit),

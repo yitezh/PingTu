@@ -12,6 +12,16 @@ Page({
 
   onShow: function () {
     this._refreshData();
+
+    // 如果云端数据还没加载完，注册回调
+    var app = getApp();
+    if (!app.globalData.levels || app.globalData.levels.length === 0) {
+      var self = this;
+      app._onLevelsReady = function () {
+        self._refreshData();
+        app._onLevelsReady = null;
+      };
+    }
   },
 
   /**

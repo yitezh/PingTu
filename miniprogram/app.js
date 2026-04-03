@@ -2,61 +2,93 @@
 var stamina = require('./utils/stamina.js');
 var levelManager = require('./utils/level-manager.js');
 
+var CLOUD_ENV = 'cloud1-6gg9r2gba4207d61';
 var PROGRESS_KEY = 'puzzle_progress';
 
 App({
   onLaunch: function () {
     this.globalData = {
       stamina: stamina.initStamina(),
-      levels: []
+      levels: [],
+      cloudReady: false
     };
-    this._initLevels();
+
+    // 初始化云环境
+    if (wx.cloud) {
+      wx.cloud.init({ env: CLOUD_ENV, traceUser: true });
+      this.globalData.cloudReady = true;
+    }
+
+    // 加载关卡数据（优先云端，失败回退本地）
+    this._loadLevels();
   },
 
-  _initLevels: function () {
+  _loadLevels: function () {
+    var self = this;
+
+    if (this.globalData.cloudReady) {
+      // 从云数据库拉取关卡配置
+      var db = wx.cloud.database();
+      db.collection('levels').orderBy('level', 'asc').get({
+        success: function (res) {
+          if (res.data && res.data.length > 0) {
+            self._applyLevels(res.data);
+          } else {
+            // 云端没数据，用本地配置
+            self._loadLocalLevels();
+          }
+        },
+        fail: function () {
+          self._loadLocalLevels();
+        }
+      });
+    } else {
+      this._loadLocalLevels();
+    }
+  },
+
+  /** 从本地配置加载（兜底） */
+  _loadLocalLevels: function () {
     try {
       var configData = require('./config/levels.js');
       var result = levelManager.validateConfig(configData);
-      if (!result.valid) {
-        console.error('关卡配置格式错误:', result.errors);
-        return;
-      }
-
-      // 从本地存储读取进度
-      var saved = null;
-      try {
-        saved = wx.getStorageSync(PROGRESS_KEY);
-      } catch (e) {}
-
-      var levels = configData.levels.map(function (item, idx) {
-        var progress = saved && saved[item.level];
-        return {
-          index: item.level,
-          imagePath: item.image,
-          imageRatio: item.imageRatio,
-          difficulty: item.difficulty,
-          difficultyLabel: item.difficultyLabel,
-          gridSize: item.gridSize,
-          pieceType: item.pieceType,
-          timeLimit: item.timeLimit,
-          starThresholds: {
-            excellentSteps: item.starThresholds.excellentSteps,
-            goodSteps: item.starThresholds.goodSteps
-          },
-          isUnlocked: true, // [调试] 全部解锁，上线改为: progress ? progress.isUnlocked : (idx === 0)
-          isCompleted: progress ? progress.isCompleted : false,
-          bestStars: progress ? progress.bestStars : 0
-        };
-      });
-      this.globalData.levels = levels;
+      if (!result.valid) return;
+      this._applyLevels(configData.levels);
     } catch (e) {
       console.error('关卡配置加载失败:', e.message);
     }
   },
 
-  /**
-   * 保存进度到本地存储
-   */
+  /** 应用关卡数据（云端或本地格式统一处理） */
+  _applyLevels: function (levelsData) {
+    var saved = null;
+    try { saved = wx.getStorageSync(PROGRESS_KEY); } catch (e) {}
+
+    var levels = levelsData.map(function (item, idx) {
+      var levelNum = item.level;
+      var progress = saved && saved[levelNum];
+      return {
+        index: levelNum,
+        imagePath: item.image,
+        imageRatio: item.imageRatio || 'auto',
+        difficulty: item.difficulty,
+        difficultyLabel: item.difficultyLabel,
+        gridSize: item.gridSize,
+        pieceType: item.pieceType || 'regular',
+        timeLimit: item.timeLimit,
+        starThresholds: item.starThresholds,
+        isUnlocked: true, // [调试] 全部解锁，上线改为: progress ? progress.isUnlocked : (idx === 0)
+        isCompleted: progress ? progress.isCompleted : false,
+        bestStars: progress ? progress.bestStars : 0
+      };
+    });
+    this.globalData.levels = levels;
+
+    // 通知已打开的页面刷新
+    if (this._onLevelsReady) this._onLevelsReady();
+  },
+
+  /** 保存进度到本地存储 */
   saveProgress: function () {
     var levels = this.globalData.levels;
     if (!levels) return;
@@ -69,8 +101,6 @@ App({
         bestStars: l.bestStars
       };
     }
-    try {
-      wx.setStorageSync(PROGRESS_KEY, data);
-    } catch (e) {}
+    try { wx.setStorageSync(PROGRESS_KEY, data); } catch (e) {}
   }
 });
