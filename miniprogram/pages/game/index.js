@@ -67,10 +67,36 @@ Page({
     this._levelConfig = config;
 
     var imgPath = config.imagePath;
-    // 本地路径加 / 前缀，云存储路径 cloud:// 不处理
-    if (imgPath.indexOf('cloud://') !== 0 && imgPath.charAt(0) !== '/') {
-      imgPath = '/' + imgPath;
+    var self = this;
+
+    // cloud:// 路径需要转成临时 http 链接（background-image 不支持 cloud://）
+    if (imgPath.indexOf('cloud://') === 0) {
+      console.log('[Cloud] converting:', imgPath);
+      wx.cloud.getTempFileURL({
+        fileList: [imgPath],
+        success: function (res) {
+          console.log('[Cloud] getTempFileURL result:', JSON.stringify(res));
+          if (res.fileList && res.fileList[0] && res.fileList[0].tempFileURL) {
+            self._setupGame(res.fileList[0].tempFileURL);
+          } else {
+            var localPath = '/images/puzzles/level' + config.index + '.jpg';
+            self._setupGame(localPath);
+          }
+        },
+        fail: function (err) {
+          console.error('[Cloud] getTempFileURL fail:', err);
+          var localPath = '/images/puzzles/level' + config.index + '.jpg';
+          self._setupGame(localPath);
+        }
+      });
+    } else {
+      if (imgPath.charAt(0) !== '/') imgPath = '/' + imgPath;
+      this._setupGame(imgPath);
     }
+  },
+
+  _setupGame: function (imgPath) {
+    var config = this._levelConfig;
 
     this.setData({
       timeDisplay: timerUtil.formatTime(config.timeLimit),

@@ -29,17 +29,24 @@
       <!-- 网格线背景 -->
       <view class="grid-bg" style="width:{{boardWidth}}px;height:{{boardHeight}}px;"></view>
 
-      <!-- 拼图块 -->
+      <!-- 拼图块：用 image 组件 + overflow:hidden 裁剪 -->
       <view
         wx:for="{{pieces}}"
         wx:key="id"
         class="puzzle-piece {{item.dragging ? 'dragging' : ''}}"
-        style="left:{{item.left}}px;top:{{item.top}}px;width:{{item.width}}px;height:{{item.height}}px;background-image:url('{{imagePath}}');background-size:{{boardWidth}}px {{boardHeight}}px;background-position:{{item.bgX}}px {{item.bgY}}px;transform:translate({{item.tx}}px,{{item.ty}}px);"
+        style="left:{{item.left}}px;top:{{item.top}}px;width:{{item.width}}px;height:{{item.height}}px;transform:translate({{item.tx}}px,{{item.ty}}px);"
         data-id="{{item.id}}"
         bindtouchstart="onPieceTouchStart"
         catchtouchmove="onPieceTouchMove"
         bindtouchend="onPieceTouchEnd"
-      ></view>
+      >
+        <image
+          class="piece-img"
+          src="{{imagePath}}"
+          style="width:{{boardWidth}}px;height:{{boardHeight}}px;margin-left:{{item.bgX}}px;margin-top:{{item.bgY}}px;"
+          mode="widthFix"
+        ></image>
+      </view>
     </view>
 
     <!-- 缩略图 -->

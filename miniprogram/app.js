@@ -19,22 +19,33 @@ App({
       this.globalData.cloudReady = true;
     }
 
-    // 加载关卡数据（优先云端，失败回退本地）
+    // 加载关卡数据（优先本地缓存，没有才拉云端）
     this._loadLevels();
   },
 
   _loadLevels: function () {
     var self = this;
 
+    // 1. 先尝试本地缓存
+    var cached = null;
+    try { cached = wx.getStorageSync('levels_cache'); } catch (e) {}
+
+    if (cached && cached.length > 0) {
+      this._applyLevels(cached);
+      // 后台静默检查云端是否有更新
+      this._checkCloudUpdate();
+      return;
+    }
+
+    // 2. 没有缓存，从云端拉取
     if (this.globalData.cloudReady) {
-      // 从云数据库拉取关卡配置
       var db = wx.cloud.database();
       db.collection('levels').orderBy('level', 'asc').get({
         success: function (res) {
           if (res.data && res.data.length > 0) {
+            self._saveLevelsCache(res.data);
             self._applyLevels(res.data);
           } else {
-            // 云端没数据，用本地配置
             self._loadLocalLevels();
           }
         },
@@ -45,6 +56,36 @@ App({
     } else {
       this._loadLocalLevels();
     }
+  },
+
+  /** 后台静默检查云端更新（不阻塞游戏） */
+  _checkCloudUpdate: function () {
+    if (!this.globalData.cloudReady) return;
+    var self = this;
+    var db = wx.cloud.database();
+    db.collection('levels').count({
+      success: function (res) {
+        var cached = null;
+        try { cached = wx.getStorageSync('levels_cache'); } catch (e) {}
+        var cachedCount = cached ? cached.length : 0;
+        // 数量变了说明有更新，重新拉取
+        if (res.total !== cachedCount) {
+          db.collection('levels').orderBy('level', 'asc').get({
+            success: function (res2) {
+              if (res2.data && res2.data.length > 0) {
+                self._saveLevelsCache(res2.data);
+                // 下次启动生效，不打断当前游戏
+              }
+            }
+          });
+        }
+      }
+    });
+  },
+
+  /** 缓存关卡数据到本地 */
+  _saveLevelsCache: function (data) {
+    try { wx.setStorageSync('levels_cache', data); } catch (e) {}
   },
 
   /** 从本地配置加载（兜底） */
