@@ -1,0 +1,57 @@
+<view class="level-select-container">
+  <!-- 配置加载失败时显示错误 -->
+  <view class="error-container" wx:if="{{configError}}">
+    <text class="error-icon">⚠</text>
+    <text class="error-text">{{errorMessage}}</text>
+  </view>
+
+  <!-- 正常显示关卡列表 -->
+  <block wx:else>
+    <!-- 体力显示 -->
+    <view class="stamina-bar">
+      <text class="stamina-label">体力</text>
+      <view class="stamina-dots">
+        <view
+          wx:for="{{maxStamina}}"
+          wx:key="index"
+          class="stamina-dot {{index < stamina ? 'active' : 'empty'}}"
+        ></view>
+      </view>
+      <text class="stamina-text">{{stamina}}/{{maxStamina}}</text>
+    </view>
+
+    <!-- 关卡网格 -->
+    <view class="level-grid">
+      <view
+        wx:for="{{levels}}"
+        wx:key="index"
+        class="level-card {{item.isUnlocked ? 'unlocked' : 'locked'}}"
+        data-index="{{index}}"
+        bindtap="onLevelTap"
+      >
+        <!-- 锁定遮罩 -->
+        <view class="lock-overlay" wx:if="{{!item.isUnlocked}}">
+          <text class="lock-icon">🔒</text>
+        </view>
+
+        <!-- 关卡编号 -->
+        <text class="level-number">{{item.index}}</text>
+
+        <!-- 难度标签 -->
+        <text class="difficulty-tag difficulty-{{item.difficulty}}">{{item.difficultyLabel}}</text>
+
+        <!-- 星级评分（已通关） -->
+        <view class="star-row" wx:if="{{item.isCompleted}}">
+          <text class="star {{item.bestStars >= 1 ? 'star-filled' : 'star-empty'}}">★</text>
+          <text class="star {{item.bestStars >= 2 ? 'star-filled' : 'star-empty'}}">★</text>
+          <text class="star {{item.bestStars >= 3 ? 'star-filled' : 'star-empty'}}">★</text>
+        </view>
+
+        <!-- 重玩标识（已通关） -->
+        <view class="replay-badge" wx:if="{{item.isCompleted}}">
+          <text class="replay-text">重玩</text>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

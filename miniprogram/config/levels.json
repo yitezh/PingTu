@@ -1,0 +1,145 @@
+{
+  "totalLevels": 10,
+  "levels": [
+    {
+      "level": 1,
+      "image": "images/puzzles/level1.jpg",
+      "imageRatio": "1:1",
+      "difficulty": "easy",
+      "difficultyLabel": "简单",
+      "gridSize": 3,
+      "pieceType": "regular",
+      "timeLimit": 120,
+      "starThresholds": {
+        "excellentSteps": 12,
+        "goodSteps": 20
+      }
+    },
+    {
+      "level": 2,
+      "image": "images/puzzles/level2.jpg",
+      "imageRatio": "4:3",
+      "difficulty": "easy",
+      "difficultyLabel": "简单",
+      "gridSize": 3,
+      "pieceType": "regular",
+      "timeLimit": 120,
+      "starThresholds": {
+        "excellentSteps": 12,
+        "goodSteps": 20
+      }
+    },
+    {
+      "level": 3,
+      "image": "images/puzzles/level3.jpg",
+      "imageRatio": "1:1",
+      "difficulty": "easy",
+      "difficultyLabel": "简单",
+      "gridSize": 3,
+      "pieceType": "regular",
+      "timeLimit": 120,
+      "starThresholds": {
+        "excellentSteps": 12,
+        "goodSteps": 20
+      }
+    },
+    {
+      "level": 4,
+      "image": "images/puzzles/level4.jpg",
+      "imageRatio": "4:3",
+      "difficulty": "medium",
+      "difficultyLabel": "中等",
+      "gridSize": 4,
+      "pieceType": "regular",
+      "timeLimit": 180,
+      "starThresholds": {
+        "excellentSteps": 25,
+        "goodSteps": 40
+      }
+    },
+    {
+      "level": 5,
+      "image": "images/puzzles/level5.jpg",
+      "imageRatio": "1:1",
+      "difficulty": "medium",
+      "difficultyLabel": "中等",
+      "gridSize": 4,
+      "pieceType": "regular",
+      "timeLimit": 180,
+      "starThresholds": {
+        "excellentSteps": 25,
+        "goodSteps": 40
+      }
+    },
+    {
+      "level": 6,
+      "image": "images/puzzles/level6.jpg",
+      "imageRatio": "4:3",
+      "difficulty": "medium",
+      "difficultyLabel": "中等",
+      "gridSize": 4,
+      "pieceType": "regular",
+      "timeLimit": 180,
+      "starThresholds": {
+        "excellentSteps": 25,
+        "goodSteps": 40
+      }
+    },
+    {
+      "level": 7,
+      "image": "images/puzzles/level7.jpg",
+      "imageRatio": "1:1",
+      "difficulty": "hard",
+      "difficultyLabel": "困难",
+      "gridSize": 5,
+      "pieceType": "irregular",
+      "timeLimit": 300,
+      "starThresholds": {
+        "excellentSteps": 40,
+        "goodSteps": 65
+      }
+    },
+    {
+      "level": 8,
+      "image": "images/puzzles/level8.jpg",
+      "imageRatio": "4:3",
+      "difficulty": "hard",
+      "difficultyLabel": "困难",
+      "gridSize": 5,
+      "pieceType": "irregular",
+      "timeLimit": 300,
+      "starThresholds": {
+        "excellentSteps": 40,
+        "goodSteps": 65
+      }
+    },
+    {
+      "level": 9,
+      "image": "images/puzzles/level9.jpg",
+      "imageRatio": "1:1",
+      "difficulty": "hard",
+      "difficultyLabel": "困难",
+      "gridSize": 5,
+      "pieceType": "irregular",
+      "timeLimit": 300,
+      "starThresholds": {
+        "excellentSteps": 40,
+        "goodSteps": 65
+      }
+    },
+    {
+      "level": 10,
+      "image": "images/puzzles/level10.jpg",
+      "imageRatio": "4:3",
+      "difficulty": "hard",
+      "difficultyLabel": "困难",
+      "gridSize": 5,
+      "pieceType": "irregular",
+      "timeLimit": 300,
+      "starThresholds": {
+        "excellentSteps": 40,
+        "goodSteps": 65
+      }
+    }
+  ]
+}

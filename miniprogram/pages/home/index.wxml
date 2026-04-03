@@ -1,0 +1,8 @@
+<view class="home-container">
+  <view class="title-area">
+    <text class="game-title">拼图游戏</text>
+  </view>
+  <view class="action-area">
+    <button class="start-btn" bindtap="onStartGame">开始游戏</button>
+  </view>
+</view>

@@ -1,0 +1,44 @@
+<view class="result-page">
+  <!-- 全部通关祝贺 -->
+  <view class="congrats-banner" wx:if="{{isLastLevel}}">
+    <text class="congrats-text">🎉 恭喜通关全部关卡 🎉</text>
+  </view>
+
+  <!-- 关卡信息 -->
+  <view class="level-info">
+    <text class="level-title">第 {{level}} 关 通关</text>
+  </view>
+
+  <!-- 星级评分 -->
+  <view class="stars-row">
+    <text
+      wx:for="{{starsArray}}"
+      wx:key="index"
+      class="star-icon {{item.filled ? 'star-filled' : 'star-empty'}}"
+    >{{item.filled ? '★' : '☆'}}</text>
+  </view>
+
+  <!-- 详情 -->
+  <view class="details">
+    <view class="detail-item">
+      <text class="detail-label">剩余时间</text>
+      <text class="detail-value">{{timeDisplay}}</text>
+    </view>
+    <view class="detail-item">
+      <text class="detail-label">移动步数</text>
+      <text class="detail-value">{{steps}} 步</text>
+    </view>
+  </view>
+
+  <!-- 分享按钮 -->
+  <view class="share-buttons">
+    <button class="btn btn-share" open-type="share">分享给好友</button>
+    <button class="btn btn-timeline" bindtap="onTimelineShareTap">分享到朋友圈</button>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn btn-replay" bindtap="onReplay">重玩本关</button>
+    <button class="btn btn-back" bindtap="onBackToLevels">返回关卡选择</button>
+  </view>
+</view>

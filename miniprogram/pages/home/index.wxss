@@ -1,0 +1,32 @@
+.home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 0 60rpx;
+}
+
+.title-area {
+  margin-bottom: 120rpx;
+}
+
+.game-title {
+  font-size: 72rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.action-area {
+  width: 100%;
+}
+
+.start-btn {
+  width: 100%;
+  height: 96rpx;
+  line-height: 96rpx;
+  font-size: 36rpx;
+  color: #fff;
+  background-color: #4CAF50;
+  border-radius: 48rpx;
+}
